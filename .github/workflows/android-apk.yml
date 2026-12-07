@@ -1,3 +1,4 @@
+
 name: Build RentabilidadDriver APK
 
 on:
@@ -31,6 +32,10 @@ jobs:
 
       - name: Descomprimir proyecto
         run: unzip -o "RentabilidadDriver_source_v023(2).zip" -d extracted
+
+      - name: Corregir compatibilidad Java y Kotlin
+        run: |
+          sed -i 's/JavaVersion.VERSION_1_8/JavaVersion.VERSION_17/g' extracted/work/app/build.gradle.kts
 
       - name: Configurar Gradle
         uses: gradle/actions/setup-gradle@v4
