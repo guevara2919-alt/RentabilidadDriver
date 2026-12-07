@@ -30,7 +30,7 @@ jobs:
           "$SDKMANAGER" "platforms;android-35" "build-tools;35.0.0" "platform-tools"
 
       - name: Descomprimir proyecto
-        run: unzip -o RentabilidadDriver_source_v023.zip -d extracted
+        run: unzip -o "RentabilidadDriver_source_v023(2).zip" -d extracted
 
       - name: Configurar Gradle
         uses: gradle/actions/setup-gradle@v4
