@@ -1,0 +1,51 @@
+name: Build RentabilidadDriver APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Descargar repositorio
+        uses: actions/checkout@v4
+
+      - name: Preparar Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Preparar Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Instalar Android SDK
+        run: sdkmanager 'platforms;android-35' 'build-tools;35.0.0'
+
+      - name: Descomprimir proyecto
+        run: unzip -o RentabilidadDriver_source_v023.zip -d extracted
+
+      - name: Configurar Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+
+      - name: Ejecutar pruebas
+        working-directory: extracted/work
+        run: gradle testDebugUnitTest --no-daemon
+
+      - name: Compilar APK
+        working-directory: extracted/work
+        run: gradle assembleDebug --no-daemon
+
+      - name: Guardar APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: RentabilidadDriver-APK
+          path: extracted/work/app/build/outputs/apk/debug/app-debug.apk
